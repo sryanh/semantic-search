@@ -14,7 +14,7 @@ Check your work with:  python3 -m unittest test_search.py -v
 
 import argparse
 import math
-
+from collections import defaultdict
 from vectors import build_word_vectors, load_documents, tokenize
 
 
@@ -56,9 +56,9 @@ def cosine_similarity(vec_a, vec_b):
         vec_a, vec_b = vec_b, vec_a
 
     product = 0 # could pull out into separate function if i really wanted to 
-    for k, v in vec_a.items():
-        if k in vec_b:
-            product += v * vec_b[k]
+    for word, val in vec_a.items(): # vec_a is really like a map[string]float64
+        if word in vec_b:
+            product += val * vec_b[word]
 
 
     return product / mag
@@ -85,9 +85,18 @@ def embed_text(text, word_vectors):
 
     Hint: collections.defaultdict(float) makes the summing loop tidy.
     """
-    # TODO(savannah): implement me too! 💖
-    raise NotImplementedError("embed_text is yours to write")
 
+    total = defaultdict(float) # an easy way to initialize a dict in python
+    found = 0
+    for word in tokenize(text):          # for _, word := range words
+        vec = word_vectors.get(word)         # vec, ok := wordVectors[word]
+        if vec is None:                      # if !ok { continue }
+            continue
+        found += 1                           # found++
+        for k, v in vec.items():             # for k, v := range vec
+            total[k] += v                    # total[k] += v
+    
+    return {k: v / found for k, v in total.items()} # fancy way of getting all of the averages within a dict for each value
 
 def search(query, documents, word_vectors, top_k=5):
     """Rank documents by similarity to the query. (Provided — read me!)"""
