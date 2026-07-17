@@ -1,0 +1,126 @@
+"""Semantic search CLI — YOUR part of the project lives here.
+
+Usage (once your TODOs are done):
+
+    python3 search.py "training a new puppy"
+    python3 search.py --top 3 "what should I bake"
+
+Two functions are left for you to implement: cosine_similarity() and
+embed_text(). They are the mathematical heart of semantic search — the
+rest of the file (and vectors.py) is plumbing around them.
+
+Check your work with:  python3 -m unittest test_search.py -v
+"""
+
+import argparse
+import math
+
+from vectors import build_word_vectors, load_documents, tokenize
+
+
+def cosine_similarity(vec_a, vec_b):
+    """Return the cosine similarity between two sparse vectors.
+
+    Vectors are dicts mapping word -> weight, e.g. {"dog": 1.2, "park": 0.7}.
+    A missing key means that dimension is 0.
+
+    Cosine similarity measures the ANGLE between two vectors, ignoring
+    their lengths — perfect for text, where a long document shouldn't
+    beat a short one just by being long:
+
+        cos(a, b) = (a . b) / (||a|| * ||b||)
+
+    Where:
+      - a . b  is the dot product: sum of a[k] * b[k] over every key k
+        that appears in BOTH dicts (anything else contributes 0).
+      - ||a||  is the length (magnitude) of a:
+        sqrt of the sum of every value in a, squared.
+
+    Edge case: if either vector is empty (or all zeros), there is no
+    angle to measure — return 0.0 instead of dividing by zero.
+
+    Hints:
+      - iterate over the SMALLER dict for the dot product
+      - math.sqrt is your friend (import math)
+      - expected range here is 0.0 (unrelated) to 1.0 (identical
+        direction); you never get negatives because PPMI weights are >= 0
+    """
+    mag = magnitude(vec_a) * magnitude(vec_b)
+
+    if len(vec_a) == 0 or len(vec_b) == 0 or mag == 0:
+        return 0.0
+
+    # Dot product
+
+    if len(vec_a) > len(vec_b): # Python allows for var switching this easy according to claude
+        vec_a, vec_b = vec_b, vec_a
+
+    product = 0 # could pull out into separate function if i really wanted to 
+    for k, v in vec_a.items():
+        if k in vec_b:
+            product += v * vec_b[k]
+
+
+    return product / mag
+
+def magnitude(vec):
+    return math.sqrt(sum(v * v for v in vec.values()))
+
+def embed_text(text, word_vectors):
+    """Turn a piece of text into ONE sparse vector.
+
+    Strategy — the classic "average of word vectors":
+      1. tokenize(text) to get the words.
+      2. Look up each word in word_vectors; SKIP words we've never seen
+         (a query word that isn't in the corpus has no vector).
+      3. Sum the vectors key-by-key, then divide every value by the
+         number of words that were found — an element-wise average.
+      4. If NO words were found, return an empty dict {} — the search
+         loop and cosine_similarity both treat that as "no match".
+
+    Why averaging works: each word vector points toward that word's
+    meaning, so the average points toward the overall topic of the text.
+    (It's crude — word order is lost — but surprisingly effective, and
+    real systems used exactly this before transformer models.)
+
+    Hint: collections.defaultdict(float) makes the summing loop tidy.
+    """
+    # TODO(savannah): implement me too! 💖
+    raise NotImplementedError("embed_text is yours to write")
+
+
+def search(query, documents, word_vectors, top_k=5):
+    """Rank documents by similarity to the query. (Provided — read me!)"""
+    query_vec = embed_text(query, word_vectors)
+    results = []
+    for doc in documents:
+        doc_vec = embed_text(doc["title"] + " " + doc["text"], word_vectors)
+        score = cosine_similarity(query_vec, doc_vec)
+        results.append((score, doc))
+    results.sort(key=lambda pair: -pair[0])
+    return results[:top_k]
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Semantic search over documents.json")
+    parser.add_argument("query", help="what to search for")
+    parser.add_argument("--top", type=int, default=5, help="number of results")
+    args = parser.parse_args()
+
+    documents = load_documents()
+    word_vectors = build_word_vectors(documents)
+
+    results = search(args.query, documents, word_vectors, top_k=args.top)
+
+    if not results or results[0][0] == 0.0:
+        print("No matches — none of the query words appear in the corpus.")
+        return
+
+    print(f'Top {len(results)} results for: "{args.query}"\n')
+    for score, doc in results:
+        print(f"  {score:.3f}  [{doc['id']:>2}] {doc['title']}")
+        print(f"         {doc['text']}\n")
+
+
+if __name__ == "__main__":
+    main()
