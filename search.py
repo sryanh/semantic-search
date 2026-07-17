@@ -1,8 +1,9 @@
 """Semantic search CLI — YOUR part of the project lives here.
 
-Usage (once your TODOs are done):
+Usage:
 
-    python3 search.py "training a new puppy"
+    python3 search.py                              # interactive demo mode
+    python3 search.py "training a new puppy"       # one-shot query
     python3 search.py --top 3 "what should I bake"
 
 Two functions are left for you to implement: cosine_similarity() and
@@ -110,25 +111,48 @@ def search(query, documents, word_vectors, top_k=5):
     return results[:top_k]
 
 
+def print_results(query, results):
+    if not results or results[0][0] == 0.0:
+        print("No matches — none of the query words appear in the corpus.")
+        return
+
+    print(f'Top {len(results)} results for: "{query}"\n')
+    for score, doc in results:
+        print(f"  {score:.3f}  [{doc['id']:>2}] {doc['title']}")
+        print(f"         {doc['text']}\n")
+
+
+def interactive(documents, word_vectors, top_k):
+    """Demo mode: build the index once, then answer queries in a loop."""
+    print(f"Indexed {len(documents)} documents. Ask me anything!")
+    print("(empty line or 'q' to quit)")
+    while True:
+        try:
+            query = input("\nsearch> ").strip()
+        except (EOFError, KeyboardInterrupt):  # Ctrl+D / Ctrl+C exit cleanly
+            print()
+            return
+        if query in ("", "q", "quit", "exit"):
+            return
+        print()
+        print_results(query, search(query, documents, word_vectors, top_k=top_k))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Semantic search over documents.json")
-    parser.add_argument("query", help="what to search for")
+    parser.add_argument("query", nargs="?", help="what to search for (omit for interactive demo mode)")
     parser.add_argument("--top", type=int, default=5, help="number of results")
     args = parser.parse_args()
 
     documents = load_documents()
     word_vectors = build_word_vectors(documents)
 
-    results = search(args.query, documents, word_vectors, top_k=args.top)
-
-    if not results or results[0][0] == 0.0:
-        print("No matches — none of the query words appear in the corpus.")
+    if args.query is None:
+        interactive(documents, word_vectors, args.top)
         return
 
-    print(f'Top {len(results)} results for: "{args.query}"\n')
-    for score, doc in results:
-        print(f"  {score:.3f}  [{doc['id']:>2}] {doc['title']}")
-        print(f"         {doc['text']}\n")
+    results = search(args.query, documents, word_vectors, top_k=args.top)
+    print_results(args.query, results)
 
 
 if __name__ == "__main__":
