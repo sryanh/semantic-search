@@ -142,10 +142,19 @@ def main():
     parser = argparse.ArgumentParser(description="Semantic search over documents.json")
     parser.add_argument("query", nargs="?", help="what to search for (omit for interactive demo mode)")
     parser.add_argument("--top", type=int, default=5, help="number of results")
+    parser.add_argument("--corpus", help="only search docs whose source file matches (e.g. ts, mtg, documents)")
     args = parser.parse_args()
 
     documents = load_documents()
+    # Word vectors always train on the FULL corpus — more text, smarter
+    # vectors. --corpus only narrows which documents we search.
     word_vectors = build_word_vectors(documents)
+
+    if args.corpus:
+        documents = [d for d in documents if args.corpus in d["source"]]
+        if not documents:
+            print(f'No corpus file matches "{args.corpus}".')
+            return
 
     if args.query is None:
         interactive(documents, word_vectors, args.top)

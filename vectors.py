@@ -132,9 +132,23 @@ def build_word_vectors(documents):
     return ppmi_weight(cooc)
 
 
-def load_documents(path="documents.json"):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+CORPUS_FILES = ("documents.json", "ts_document.json", "mtg_document.json")
+
+
+def load_documents(paths=CORPUS_FILES):
+    """Load and merge every corpus file into one document list.
+
+    Each document gets a "source" field naming the file it came from,
+    so searches can be scoped to one corpus (see --corpus in search.py).
+    """
+    documents = []
+    for path in paths:
+        with open(path, encoding="utf-8") as f:
+            docs = json.load(f)
+        for doc in docs:
+            doc["source"] = path
+        documents.extend(docs)
+    return documents
 
 
 if __name__ == "__main__":

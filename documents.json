@@ -7,7 +7,6 @@
   {"id": 6, "title": "Cat versus dog", "text": "Unlike a dog, a cat rarely wants to fetch or walk on a leash, but a cat will happily chase a toy around the house."},
   {"id": 7, "title": "Kitten care", "text": "A young kitten needs frequent meals, a warm bed, and a clean litter box. Take the kitten to the vet for early checkups."},
   {"id": 8, "title": "Cats and sunbeams", "text": "Every afternoon the cat naps in a sunbeam by the window, then wakes up to chase a toy mouse around the house."},
-
   {"id": 9, "title": "Baking sourdough bread", "text": "Sourdough bread needs a bubbly starter, flour, water, and salt. Let the dough rise slowly, then bake it in a hot oven."},
   {"id": 10, "title": "Chocolate chip cookies", "text": "Cream the butter and sugar, fold in flour and chocolate chips, then bake the cookies in the oven until golden."},
   {"id": 11, "title": "Weeknight pasta", "text": "Boil the pasta while garlic and tomatoes simmer in olive oil. Toss everything together with basil for a quick dinner."},
@@ -16,7 +15,6 @@
   {"id": 14, "title": "Perfect scrambled eggs", "text": "Cook the eggs low and slow in butter, stirring gently, and take the pan off the heat while the eggs are still soft for a creamy breakfast."},
   {"id": 15, "title": "Roasting vegetables", "text": "Toss carrots, onion, and squash in olive oil and salt, then roast them in a hot oven until the vegetables caramelize at the edges."},
   {"id": 16, "title": "Banana bread", "text": "Mash ripe bananas into the batter with flour, butter, and sugar, then bake the bread in the oven until a toothpick comes out clean."},
-
   {"id": 17, "title": "Saturn's rings", "text": "Saturn is a planet famous for its bright rings of ice and rock. A telescope shows the rings clearly on a dark night."},
   {"id": 18, "title": "Life of a star", "text": "A star forms from a cloud of gas, burns for billions of years, and may end its life as a supernova or a quiet white dwarf."},
   {"id": 19, "title": "The moon landing", "text": "The Apollo astronauts flew a rocket to the moon, walked on its dusty surface, and brought moon rock back to Earth."},
@@ -25,7 +23,6 @@
   {"id": 22, "title": "Watching a meteor shower", "text": "On a clear dark night away from city lights, you can watch a meteor shower streak across the sky without a telescope."},
   {"id": 23, "title": "Black holes", "text": "A black hole forms when a massive star collapses. Its gravity is so strong that not even light can escape."},
   {"id": 24, "title": "The International Space Station", "text": "Astronauts live on the space station for months, orbiting Earth while running experiments in near zero gravity."},
-
   {"id": 25, "title": "Learning Python", "text": "Python is a programming language with simple syntax, great for a beginner writing a first script or automating a boring task."},
   {"id": 26, "title": "Debugging tips", "text": "When code throws an error, read the traceback, add print statements or a debugger, and test one small change at a time."},
   {"id": 27, "title": "What is an algorithm", "text": "An algorithm is a step by step recipe a computer follows. Sorting a list and searching for a value are classic algorithms."},
@@ -34,7 +31,6 @@
   {"id": 30, "title": "APIs explained", "text": "An API lets one program request data from another. A script can call a weather API and parse the response to display a forecast."},
   {"id": 31, "title": "Databases 101", "text": "A database stores data in tables. A query can filter, sort, and join tables to answer questions about the data."},
   {"id": 32, "title": "Open source projects", "text": "Contributing to open source teaches a programmer to read unfamiliar code, follow a style guide, and submit changes for review."},
-
   {"id": 33, "title": "Morning run routine", "text": "A short run every morning builds endurance. Stretch first, keep an easy pace, and let your heart rate recover on rest days."},
   {"id": 34, "title": "Strength training basics", "text": "Lifting weights two or three days a week builds muscle. Start light, focus on form, and rest each muscle group between workouts."},
   {"id": 35, "title": "Training for a marathon", "text": "Marathon training means a long run each week, slowly building distance so your legs and heart adapt to running for hours."},
